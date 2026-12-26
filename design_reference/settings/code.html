@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="ne"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>घर हिसाब — सेटिङ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#24354B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF1FF',
+        'on-primary-container': '#091C31',
+        'secondary': '#64748B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF0F8',
+        'on-secondary-container': '#213145',
+        'success': '#24845A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4ED',
+        'on-success-container': '#134D34',
+        'warning': '#D69A35',
+        'on-warning': '#281900',
+        'warning-container': '#FEF3DC',
+        'on-warning-container': '#584320',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'surface': '#F8F9FA',
+        'surface-container': '#FFFFFF',
+        'surface-dim': '#F0F1F2',
+        'on-surface': '#191C1D',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'headline': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h1 class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">सेटिङ</h1>
+          <p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">बिलिङ दर र डाटा व्यवस्थापन</p>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">अफलाइन</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Billing Configuration -->
+      <section aria-labelledby="billing-config-heading" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 id="billing-config-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">बिलिङ दरहरू (डिफल्ट)</h2>
+
+        <div class="flex flex-col gap-gutter-md">
+          <label class="flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">कोठा भाडा (NPR)</span>
+            <input type="number" value="4500" inputmode="numeric" class="w-28 text-right rounded-md border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-title text-body-md font-semibold text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">पानी शुल्क (NPR)</span>
+            <input type="number" value="200" inputmode="numeric" class="w-28 text-right rounded-md border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-title text-body-md font-semibold text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">बिजुली दर (प्रति युनिट)</span>
+            <input type="number" value="15" inputmode="numeric" class="w-28 text-right rounded-md border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-title text-body-md font-semibold text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Tenant Information -->
+      <section aria-labelledby="tenant-heading" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 id="tenant-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">भाडादार विवरण</h2>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">भाडादारको नाम</span>
+            <input type="text" value="श्री रमेश शर्मा" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">कोठा नं. / तल्ला</span>
+            <input type="text" value="कोठा नं. १०२ (भुईं तल्ला)" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Calendar & Format Preferences -->
+      <section aria-labelledby="pref-heading" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 id="pref-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">पात्रो र अंक सेटिङ</h2>
+
+        <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+          <div>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">बिक्रम संवत् (बि.सं.) पात्रो</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">सबै बिलमा नेपाली महिना र मिति देखाउने</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-primary border-outline-variant focus:ring-primary">
+        </label>
+
+        <label class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant cursor-pointer">
+          <div>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">नेपाली अंक (०–९)</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">रकम र मिटर रिडिङ नेपाली अंकमा देखाउने</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-primary border-outline-variant focus:ring-primary">
+        </label>
+      </section>
+
+      <!-- Data & PDF Management -->
+      <section aria-labelledby="data-heading" class="bg-surface-container border border-outline-variant rounded-lg divide-y divide-outline-variant">
+        <div class="p-gutter-lg pb-gutter-md">
+          <h2 id="data-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">डाटा र PDF व्यवस्थापन</h2>
+        </div>
+
+        <button type="button" class="settings-action w-full flex items-center justify-between p-gutter-md hover:bg-surface transition-colors text-left" data-msg="सबै डाटा अफलाइन ब्याकअप तयार गरियो।">
+          <div class="flex items-center gap-gutter-md">
+            <i data-lucide="hard-drive-download" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">डाटा ब्याकअप गर्नुहोस्</span>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" id="restore-btn" class="w-full flex items-center justify-between p-gutter-md hover:bg-surface transition-colors text-left">
+          <div class="flex items-center gap-gutter-md">
+            <i data-lucide="rotate-ccw" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">डाटा रिस्टोर गर्नुहोस्</span>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="settings-action w-full flex items-center justify-between p-gutter-md hover:bg-surface transition-colors text-left" data-msg="सबै बिलहरू निर्यात गर्न तयार छन्।">
+          <div class="flex items-center gap-gutter-md">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">सबै बिलहरू निर्यात गर्नुहोस्</span>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="settings-action w-full flex items-center justify-between p-gutter-md hover:bg-surface transition-colors text-left" data-msg="४ वटा सुरक्षित PDF रसिदहरू फेला परे।">
+          <div class="flex items-center gap-gutter-md">
+            <i data-lucide="folder-open" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">PDF फाइलहरू व्यवस्थापन</span>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+        </button>
+      </section>
+
+      <p id="settings-toast" role="status" class="hidden text-center font-body text-body-sm bg-success-container text-on-success-container py-gutter-sm px-gutter-md rounded-md"></p>
+
+    </main>
+
+    <!-- Restore Confirmation Dialog -->
+    <dialog id="restore-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="restore-title" class="w-full max-w-sm rounded-lg bg-surface-container border border-outline-variant p-gutter-lg shadow-lg backdrop:bg-on-surface/40">
+      <header class="mb-gutter-sm">
+        <h2 id="restore-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">डाटा रिस्टोर गर्नुहुन्छ?</h2>
+      </header>
+      <div class="mb-gutter-lg">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">ब्याकअप फाइलबाट रिस्टोर गर्दा हालको विवरण प्रतिस्थापन हुनेछ।</p>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-restore-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">रद्द गर्नुहोस्</span>
+        </button>
+        <button id="confirm-restore-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">रिस्टोर गर्नुहोस्</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="मुख्य नेभिगेसन" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-surface-container border-t border-outline-variant">
+      <div class="grid grid-cols-4 h-16">
+        <a href="../home/HomeDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs text-secondary hover:text-primary transition-colors duration-state-change">
+          <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">गृहपृष्ठ</span>
+        </a>
+        <a href="../bills/BillsHistory.html" class="flex flex-col items-center justify-center gap-gutter-xs text-secondary hover:text-primary transition-colors duration-state-change">
+          <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">बिलहरू</span>
+        </a>
+        <a href="../payments/Payments.html" class="flex flex-col items-center justify-center gap-gutter-xs text-secondary hover:text-primary transition-colors duration-state-change">
+          <i data-lucide="banknote" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">भुक्तानी</span>
+        </a>
+        <a href="../settings/Settings.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-primary font-semibold">
+          <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">सेटिङ</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('settings-toast');
+      const restoreDialog = document.getElementById('restore-dialog');
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3000);
+      }
+
+      document.querySelectorAll('.settings-action').forEach(btn => {
+        btn.addEventListener('click', () => showToast(btn.dataset.msg));
+      });
+
+      document.getElementById('restore-btn').addEventListener('click', () => restoreDialog.showModal());
+      document.getElementById('cancel-restore-btn').addEventListener('click', () => restoreDialog.close());
+      document.getElementById('confirm-restore-btn').addEventListener('click', () => {
+        restoreDialog.close();
+        showToast('डाटा सफलतापूर्वक रिस्टोर गरियो।');
+      });
+    })();
+  </script>
+
+
+</body></html>

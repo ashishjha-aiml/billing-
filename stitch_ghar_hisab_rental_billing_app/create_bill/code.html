@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="ne"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>घर हिसाब — नयाँ बिल बनाउनुहोस्</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#24354B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF1FF',
+        'on-primary-container': '#091C31',
+        'secondary': '#64748B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF0F8',
+        'on-secondary-container': '#213145',
+        'success': '#24845A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4ED',
+        'on-success-container': '#134D34',
+        'warning': '#D69A35',
+        'on-warning': '#281900',
+        'warning-container': '#FEF3DC',
+        'on-warning-container': '#584320',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'surface': '#F8F9FA',
+        'surface-container': '#FFFFFF',
+        'surface-dim': '#F0F1F2',
+        'on-surface': '#191C1D',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'headline': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Top Bar (Task Flow) -->
+    <header class="sticky top-0 z-20 bg-surface-container border-b border-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-md">
+      <a href="../home/HomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="पछाडि जानुहोस्" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-on-surface border border-outline-variant hover:bg-surface-dim transition-colors duration-state-change">
+        <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+      </a>
+      <div>
+        <h1 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">नयाँ बिल बनाउनुहोस्</h1>
+        <p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">बिक्रम संवत् मासिक हिसाब</p>
+      </div>
+    </header>
+
+    <!-- Form Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg">
+      <form id="create-bill-form" class="flex flex-col gap-gutter-lg" novalidate>
+
+        <!-- Section A: Bill Information -->
+        <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="calendar" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">क. बिल विवरण</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">महिना (बि.सं.)</span>
+              <select id="bs-month" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="बैशाख २०८३">बैशाख २०८३</option>
+                <option value="जेठ २०८३">जेठ २०८३</option>
+                <option value="असार २०८३">असार २०८३</option>
+                <option value="साउन २०८३">साउन २०८३</option>
+                <option value="भदौ २०८३">भदौ २०८३</option>
+                <option value="असोज २०८३">असोज २०८३</option>
+                <option value="कार्तिक २०८३">कार्तिक २०८३</option>
+                <option value="मंसिर २०८३">मंसिर २०८३</option>
+                <option value="पुष २०८३" selected>पुष २०८३</option>
+                <option value="माघ २०८३">माघ २०८३</option>
+                <option value="फागुन २०८३">फागुन २०८३</option>
+                <option value="चैत २०८३">चैत २०८३</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">बिल मिति (बि.सं.)</span>
+              <input id="bs-date" type="text" value="२०८३/०९/०५" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <div class="bg-surface rounded-md p-gutter-md border border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">भाडादार / कोठा</p>
+              <p class="font-title text-body-md font-semibold text-on-surface" data-design-text-token="body-md">श्री रमेश शर्मा • कोठा नं. १०२</p>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">भुईं तल्ला</span>
+          </div>
+        </section>
+
+        <!-- Section B: Fixed Charges -->
+        <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="home" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ख. निश्चित शुल्कहरू (NPR)</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">कोठा भाडा</span>
+              <input id="room-rent" type="number" inputmode="numeric" min="0" value="4500" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-lg text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">पानी शुल्क</span>
+              <input id="water-charge" type="number" inputmode="numeric" min="0" value="200" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-lg text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+        </section>
+
+        <!-- Section C: Electricity Meter Details -->
+        <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <i data-lucide="zap" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ग. बिजुली मिटर विवरण</h2>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">दर: NPR १५ / युनिट</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">अघिल्लो मिटर रिडिङ</span>
+              <input id="prev-reading" type="number" inputmode="numeric" min="0" value="2460" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-md font-title text-title-lg text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">हालको मिटर रिडिङ</span>
+              <input id="curr-reading" type="number" inputmode="numeric" min="0" value="2525" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-md font-title text-title-lg text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <p id="meter-error" role="alert" class="hidden font-body text-body-sm text-on-error-container bg-error-container px-gutter-md py-gutter-sm rounded-sm">
+            हालको मिटर रिडिङ अघिल्लो रिडिङभन्दा कम हुन सक्दैन।
+          </p>
+
+          <!-- Calculated Electricity Summary Card -->
+          <div class="bg-primary-container rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="font-label text-label-md text-on-primary-container" data-design-text-token="label-md">खपत भएको युनिट</p>
+              <p id="units-display" class="font-title text-title-lg text-on-primary-container tabular-nums" data-design-text-token="title-lg">६५ युनिट</p>
+            </div>
+            <div class="text-right">
+              <p class="font-label text-label-md text-on-primary-container" data-design-text-token="label-md">बिजुली रकम</p>
+              <p id="elec-display" class="font-headline text-headline-md text-on-primary-container tabular-nums" data-design-text-token="headline-md">NPR ९७५</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section D: Previous Outstanding Balance -->
+        <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <i data-lucide="history" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">घ. अघिल्लो बाँकी रकम</h2>
+            </div>
+            <button id="edit-prev-due-btn" type="button" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">
+              सच्याउनुहोस्
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md bg-surface rounded-md p-gutter-md border border-outline-variant">
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">मंसिर २०८३ बाट सरेको</p>
+              <p id="prev-due-display" class="font-title text-title-lg text-on-surface tabular-nums mt-gutter-xs" data-design-text-token="title-lg">NPR १,४००</p>
+            </div>
+            <input id="prev-due-input" type="hidden" value="1400">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">स्वतः तानिएको</span>
+          </div>
+        </section>
+
+        <!-- Section E: Payment & Live Totals -->
+        <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="banknote" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ङ. भुक्तानी र कुल हिसाब</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm text-body-md">
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-variant" data-design-text-token="body-md">यस महिनाको जम्मा बिल</span>
+              <span id="current-bill-display" class="font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">NPR ५,६७५</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-variant" data-design-text-token="body-md">अघिल्लो बाँकी रकम</span>
+              <span id="prev-due-row" class="font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">NPR १,४००</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">कुल जम्मा तिर्नुपर्ने</span>
+              <span id="total-due-display" class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">NPR ७,०७५</span>
+            </div>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs pt-gutter-sm">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">प्राप्त भुक्तानी (NPR)</span>
+            <input id="amount-received" type="number" inputmode="numeric" min="0" value="5000" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-md font-title text-title-lg text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <p id="payment-error" role="alert" class="hidden font-body text-body-sm text-on-error-container bg-error-container px-gutter-md py-gutter-sm rounded-sm">
+            प्राप्त भुक्तानी ऋणात्मक (० भन्दा कम) हुन सक्दैन।
+          </p>
+
+          <div class="flex items-center justify-between bg-warning-container text-on-warning-container rounded-md p-gutter-md">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">तिर्न बाँकी रकम</span>
+            <span id="remaining-display" class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">NPR २,०७५</span>
+          </div>
+        </section>
+
+        <!-- Primary Submit Button -->
+        <a id="submit-bill-btn" href="../bill-preview/BillPreview.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary text-on-primary hover:opacity-95 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change shadow-sm">
+          <i data-lucide="check" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">बिल तयार गर्नुहोस्</span>
+        </a>
+
+      </form>
+    </main>
+
+    <!-- Confirmation Dialog for Manual Previous Due Adjustment -->
+    <dialog id="adjust-due-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="adjust-dialog-title" class="w-full max-w-sm rounded-lg bg-surface-container border border-outline-variant p-gutter-lg shadow-lg backdrop:bg-on-surface/40">
+      <header class="flex items-start justify-between gap-gutter-sm mb-gutter-md">
+        <div>
+          <h2 id="adjust-dialog-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">अघिल्लो बाँकी सच्याउनुहोस्</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">पुरानो बिल परिवर्तन हुँदैन, केवल यो बिलको अघिल्लो बाँकी अद्यावधिक हुनेछ।</p>
+        </div>
+        <button id="close-adjust-dialog" type="button" aria-label="बन्द गर्नुहोस्" class="p-gutter-xs rounded-full text-on-surface-variant hover:bg-surface-dim">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="mb-gutter-lg">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">नयाँ अघिल्लो बाँकी रकम (NPR)</span>
+          <input id="modal-prev-due-input" type="number" inputmode="numeric" min="0" value="1400" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-lg text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-adjust-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">रद्द गर्नुहोस्</span>
+        </button>
+        <button id="confirm-adjust-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">निश्चित गर्नुहोस्</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      const nepaliDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+      function toNepaliNum(num) {
+        const formatted = Math.round(num).toLocaleString('en-IN');
+        return formatted.replace(/[0-9]/g, d => nepaliDigits[parseInt(d, 10)]);
+      }
+
+      const rentEl = document.getElementById('room-rent');
+      const waterEl = document.getElementById('water-charge');
+      const prevReadingEl = document.getElementById('prev-reading');
+      const currReadingEl = document.getElementById('curr-reading');
+      const prevDueInput = document.getElementById('prev-due-input');
+      const receivedEl = document.getElementById('amount-received');
+
+      const meterError = document.getElementById('meter-error');
+      const paymentError = document.getElementById('payment-error');
+
+      const unitsDisplay = document.getElementById('units-display');
+      const elecDisplay = document.getElementById('elec-display');
+      const currentBillDisplay = document.getElementById('current-bill-display');
+      const prevDueDisplay = document.getElementById('prev-due-display');
+      const prevDueRow = document.getElementById('prev-due-row');
+      const totalDueDisplay = document.getElementById('total-due-display');
+      const remainingDisplay = document.getElementById('remaining-display');
+
+      function recalculate() {
+        const rent = Math.max(0, Number(rentEl.value) || 0);
+        const water = Math.max(0, Number(waterEl.value) || 0);
+        const prevRead = Math.max(0, Number(prevReadingEl.value) || 0);
+        const currRead = Math.max(0, Number(currReadingEl.value) || 0);
+        const prevDue = Math.max(0, Number(prevDueInput.value) || 0);
+        const rawReceived = Number(receivedEl.value) || 0;
+
+        let units = currRead - prevRead;
+        if (units < 0) {
+          meterError.classList.remove('hidden');
+          units = 0;
+        } else {
+          meterError.classList.add('hidden');
+        }
+
+        if (rawReceived < 0) {
+          paymentError.classList.remove('hidden');
+        } else {
+          paymentError.classList.add('hidden');
+        }
+
+        const received = Math.max(0, rawReceived);
+        const electricity = units * 15;
+        const currentBill = rent + water + electricity;
+        const totalDue = currentBill + prevDue;
+        const remaining = totalDue - received;
+
+        unitsDisplay.textContent = toNepaliNum(units) + ' युनिट';
+        elecDisplay.textContent = 'NPR ' + toNepaliNum(electricity);
+        currentBillDisplay.textContent = 'NPR ' + toNepaliNum(currentBill);
+        prevDueDisplay.textContent = 'NPR ' + toNepaliNum(prevDue);
+        prevDueRow.textContent = 'NPR ' + toNepaliNum(prevDue);
+        totalDueDisplay.textContent = 'NPR ' + toNepaliNum(totalDue);
+        remainingDisplay.textContent = 'NPR ' + toNepaliNum(Math.max(0, remaining));
+      }
+
+      [rentEl, waterEl, prevReadingEl, currReadingEl, receivedEl].forEach(el => {
+        el.addEventListener('input', recalculate);
+      });
+
+      const dialog = document.getElementById('adjust-due-dialog');
+      const modalInput = document.getElementById('modal-prev-due-input');
+      document.getElementById('edit-prev-due-btn').addEventListener('click', () => {
+        modalInput.value = prevDueInput.value;
+        dialog.showModal();
+      });
+      document.getElementById('close-adjust-dialog').addEventListener('click', () => dialog.close());
+      document.getElementById('cancel-adjust-btn').addEventListener('click', () => dialog.close());
+      document.getElementById('confirm-adjust-btn').addEventListener('click', () => {
+        prevDueInput.value = Math.max(0, Number(modalInput.value) || 0);
+        recalculate();
+        dialog.close();
+      });
+
+      recalculate();
+    })();
+  </script>
+
+
+</body></html>

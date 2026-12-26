@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="ne"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>घर हिसाब — बिलहरू</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#24354B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF1FF',
+        'on-primary-container': '#091C31',
+        'secondary': '#64748B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF0F8',
+        'on-secondary-container': '#213145',
+        'success': '#24845A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4ED',
+        'on-success-container': '#134D34',
+        'warning': '#D69A35',
+        'on-warning': '#281900',
+        'warning-container': '#FEF3DC',
+        'on-warning-container': '#584320',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'surface': '#F8F9FA',
+        'surface-container': '#FFFFFF',
+        'surface-dim': '#F0F1F2',
+        'on-surface': '#191C1D',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'headline': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h1 class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">बिलहरू</h1>
+          <p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">मासिक भाडा र मिटर इतिहास</p>
+        </div>
+      </div>
+
+      <a href="../create-bill/CreateBill.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-95">
+        <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="label-md">नयाँ बिल</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Search & Filter -->
+      <section class="flex flex-col gap-gutter-sm">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span class="sr-only">महिना खोज्नुहोस्</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-gutter-md text-on-surface-variant pointer-events-none">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="bill-search" type="search" placeholder="महिना वा वर्ष खोज्नुहोस् (उदा. मंसिर)" class="w-full rounded-md border border-outline-variant bg-surface-container pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="स्थिति अनुसार छान्नुहोस्">
+          <button type="button" data-filter="all" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">सबै</button>
+          <button type="button" data-filter="unpaid" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md shrink-0">बाँकी / आंशिक</button>
+          <button type="button" data-filter="paid" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md shrink-0">भुक्तानी भयो</button>
+        </div>
+      </section>
+
+      <!-- Bills List -->
+      <section id="bills-list" class="flex flex-col gap-gutter-md">
+
+        <!-- Bill 1: मंसिर २०८३ (Partial) -->
+        <article data-month="मंसिर २०८३" data-status="unpaid" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bill-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">मंसिर २०८३</h2>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">मिति: २०८३/०८/०५ • मिटर: २,३८० → २,४६० (८० युनिट)</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container shrink-0">
+              <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">आंशिक भुक्तानी</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-3 gap-gutter-sm bg-surface rounded-md p-gutter-sm border border-outline-variant">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">कुल जम्मा</p>
+              <p class="font-title text-body-md font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">NPR ६,४००</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">प्राप्त</p>
+              <p class="font-title text-body-md font-semibold text-on-success-container tabular-nums" data-design-text-token="body-md">NPR ५,०००</p>
+            </div>
+            <div class="text-right">
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">बाँकी</p>
+              <p class="font-title text-body-md font-semibold text-on-warning-container tabular-nums" data-design-text-token="body-md">NPR १,४००</p>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm">
+            <a href="../bill-preview/BillPreview.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg hover:opacity-90">
+              <span data-design-text-token="label-lg">बिल हेर्नुहोस्</span>
+            </a>
+            <button type="button" class="pdf-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-dim">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">PDF</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Bill 2: कार्तिक २०८३ (Partial) -->
+        <article data-month="कार्तिक २०८३" data-status="unpaid" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bill-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">कार्तिक २०८३</h2>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">मिति: २०८३/०७/०५ • मिटर: २,३१० → २,३८० (७० युनिट)</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container shrink-0">
+              <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">आंशिक भुक्तानी</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-3 gap-gutter-sm bg-surface rounded-md p-gutter-sm border border-outline-variant">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">कुल जम्मा</p>
+              <p class="font-title text-body-md font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">NPR ५,७५०</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">प्राप्त</p>
+              <p class="font-title text-body-md font-semibold text-on-success-container tabular-nums" data-design-text-token="body-md">NPR ५,२५०</p>
+            </div>
+            <div class="text-right">
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">बाँकी (सरेको)</p>
+              <p class="font-title text-body-md font-semibold text-on-warning-container tabular-nums" data-design-text-token="body-md">NPR ५००</p>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm">
+            <a href="../bill-preview/BillPreview.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg hover:opacity-90">
+              <span data-design-text-token="label-lg">बिल हेर्नुहोस्</span>
+            </a>
+            <button type="button" class="pdf-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-dim">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">PDF</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Bill 3: असोज २०८३ (Paid) -->
+        <article data-month="असोज २०८३" data-status="paid" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bill-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">असोज २०८३</h2>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">मिति: २०८३/०६/०५ • मिटर: २,२५० → २,३१० (६० युनिट)</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">भुक्तानी भयो</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-3 gap-gutter-sm bg-surface rounded-md p-gutter-sm border border-outline-variant">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">कुल जम्मा</p>
+              <p class="font-title text-body-md font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">NPR ५,६००</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">प्राप्त</p>
+              <p class="font-title text-body-md font-semibold text-on-success-container tabular-nums" data-design-text-token="body-md">NPR ५,६००</p>
+            </div>
+            <div class="text-right">
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">बाँकी</p>
+              <p class="font-title text-body-md font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">NPR ०</p>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm">
+            <a href="../bill-preview/BillPreview.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg hover:opacity-90">
+              <span data-design-text-token="label-lg">बिल हेर्नुहोस्</span>
+            </a>
+            <button type="button" class="pdf-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-dim">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">PDF</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Bill 4: भदौ २०८३ (Paid) -->
+        <article data-month="भदौ २०८३" data-status="paid" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bill-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">भदौ २०८३</h2>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">मिति: २०८३/०५/०५ • मिटर: २,१८० → २,२५० (७० युनिट)</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">भुक्तानी भयो</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-3 gap-gutter-sm bg-surface rounded-md p-gutter-sm border border-outline-variant">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">कुल जम्मा</p>
+              <p class="font-title text-body-md font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">NPR ५,७५०</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">प्राप्त</p>
+              <p class="font-title text-body-md font-semibold text-on-success-container tabular-nums" data-design-text-token="body-md">NPR ५,७५०</p>
+            </div>
+            <div class="text-right">
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">बाँकी</p>
+              <p class="font-title text-body-md font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">NPR ०</p>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm">
+            <a href="../bill-preview/BillPreview.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg hover:opacity-90">
+              <span data-design-text-token="label-lg">बिल हेर्नुहोस्</span>
+            </a>
+            <button type="button" class="pdf-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-dim">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">PDF</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+
+      <!-- Empty State -->
+      <section id="empty-state" class="hidden bg-surface-container border border-outline-variant rounded-lg p-gutter-xl text-center flex-col items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-full bg-surface-dim text-on-surface-variant flex items-center justify-center mx-auto">
+          <i data-lucide="file-x-2" class="w-6 h-6" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">कुनै बिल फेला परेन</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">तपाईंले खोज्नुभएको महिनाको बिल उपलब्ध छैन।</p>
+        </div>
+        <a href="../create-bill/CreateBill.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">नयाँ बिल बनाउनुहोस्</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="मुख्य नेभिगेसन" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-surface-container border-t border-outline-variant">
+      <div class="grid grid-cols-4 h-16">
+        <a href="../home/HomeDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs text-secondary hover:text-primary transition-colors duration-state-change">
+          <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">गृहपृष्ठ</span>
+        </a>
+        <a href="../bills/BillsHistory.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-primary font-semibold">
+          <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">बिलहरू</span>
+        </a>
+        <a href="../payments/Payments.html" class="flex flex-col items-center justify-center gap-gutter-xs text-secondary hover:text-primary transition-colors duration-state-change">
+          <i data-lucide="banknote" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">भुक्तानी</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs text-secondary hover:text-primary transition-colors duration-state-change">
+          <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">सेटिङ</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('bill-search');
+      const cards = Array.from(document.querySelectorAll('.bill-card'));
+      const emptyState = document.getElementById('empty-state');
+      const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = searchInput.value.trim();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const month = card.dataset.month || '';
+          const status = card.dataset.status || '';
+          const matchesQuery = !query || month.includes(query);
+          const matchesFilter = activeFilter === 'all' || status === activeFilter;
+
+          if (matchesQuery && matchesFilter) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.dataset.filter;
+          filterChips.forEach(c => {
+            c.className = 'filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md shrink-0';
+          });
+          chip.className = 'filter-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md shrink-0';
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="ne"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>घर हिसाब — बिल विवरण</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#24354B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF1FF',
+        'on-primary-container': '#091C31',
+        'secondary': '#64748B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF0F8',
+        'on-secondary-container': '#213145',
+        'success': '#24845A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4ED',
+        'on-success-container': '#134D34',
+        'warning': '#D69A35',
+        'on-warning': '#281900',
+        'warning-container': '#FEF3DC',
+        'on-warning-container': '#584320',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'surface': '#F8F9FA',
+        'surface-container': '#FFFFFF',
+        'surface-dim': '#F0F1F2',
+        'on-surface': '#191C1D',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'headline': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="no-print sticky top-0 z-20 bg-surface-container border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../bills/BillsHistory.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="पछाडि जानुहोस्" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-on-surface border border-outline-variant hover:bg-surface-dim transition-colors duration-state-change">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <div>
+          <h1 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">बिल विवरण</h1>
+          <p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">मंसिर २०८३ • रसिद नं. ०८३-०८</p>
+        </div>
+      </div>
+
+      <span id="receipt-status-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">
+        <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        <span id="receipt-status-text" class="font-label text-label-sm" data-design-text-token="label-sm">आंशिक भुक्तानी</span>
+      </span>
+    </header>
+
+    <!-- Printable A4-style Nepali Rent Receipt -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <!-- Receipt Header -->
+        <header class="text-center pb-gutter-md border-b border-outline-variant">
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">घर हिसाब • व्यक्तिगत कोठा भाडा रसिद</p>
+          <h2 class="font-headline text-headline-md text-primary mt-gutter-xs" data-design-text-token="headline-md">घरभाडा बिल</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs tabular-nums" data-design-text-token="body-sm">बिल महिना: मंसिर २०८३ • मिति: २०८३/०८/०५</p>
+        </header>
+
+        <!-- Tenant Info -->
+        <div class="grid grid-cols-2 gap-gutter-sm bg-surface rounded-md p-gutter-md border border-outline-variant">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">भाडादारको नाम</p>
+            <p class="font-title text-body-md font-semibold text-on-surface" data-design-text-token="body-md">श्री रमेश शर्मा</p>
+          </div>
+          <div class="text-right">
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">कोठा विवरण</p>
+            <p class="font-title text-body-md font-semibold text-on-surface" data-design-text-token="body-md">कोठा नं. १०२</p>
+          </div>
+        </div>
+
+        <!-- Itemized Charges Table -->
+        <div>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant text-on-surface-variant">
+                <th class="py-gutter-sm font-label text-label-md" data-design-text-token="label-md">विवरण</th>
+                <th class="py-gutter-sm text-right font-label text-label-md" data-design-text-token="label-md">रकम (NPR)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant text-body-md">
+              <tr>
+                <td class="py-gutter-sm text-on-surface" data-design-text-token="body-md">कोठा भाडा</td>
+                <td class="py-gutter-sm text-right font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">४,५००</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm text-on-surface" data-design-text-token="body-md">पानी शुल्क</td>
+                <td class="py-gutter-sm text-right font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">२००</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm text-on-surface" data-design-text-token="body-md">बिजुली शुल्क (८० युनिट × १५)</td>
+                <td class="py-gutter-sm text-right font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">१,२००</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Electricity Meter Details -->
+        <div class="bg-surface rounded-md p-gutter-md border border-outline-variant flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-md text-primary" data-design-text-token="label-md">बिजुली मिटर विवरण</p>
+          <div class="grid grid-cols-2 gap-gutter-xs text-body-sm text-on-surface-variant">
+            <span data-design-text-token="body-sm">अघिल्लो रिडिङ:</span>
+            <span class="text-right text-on-surface font-medium tabular-nums" data-design-text-token="body-sm">२,३८०</span>
+            <span data-design-text-token="body-sm">हालको रिडिङ:</span>
+            <span class="text-right text-on-surface font-medium tabular-nums" data-design-text-token="body-sm">२,४६०</span>
+            <span data-design-text-token="body-sm">खपत युनिट:</span>
+            <span class="text-right text-on-surface font-medium tabular-nums" data-design-text-token="body-sm">८० युनिट (NPR १५/युनिट)</span>
+            <span data-design-text-token="body-sm">जम्मा बिजुली:</span>
+            <span class="text-right text-on-surface font-semibold tabular-nums" data-design-text-token="body-sm">NPR १,२००</span>
+          </div>
+        </div>
+
+        <!-- Financial Summary -->
+        <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm text-body-md">
+          <div class="flex items-center justify-between">
+            <span class="text-on-surface-variant" data-design-text-token="body-md">यस महिनाको जम्मा बिल</span>
+            <span class="font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">NPR ५,९००</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-on-surface-variant" data-design-text-token="body-md">अघिल्लो बाँकी रकम</span>
+            <span class="font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">NPR ५००</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-semibold text-on-surface" data-design-text-token="body-md">कुल जम्मा</span>
+            <span class="font-semibold text-on-surface tabular-nums" data-design-text-token="body-md">NPR ६,४००</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-on-surface-variant" data-design-text-token="body-md">प्राप्त भुक्तानी</span>
+            <span id="receipt-paid-amount" class="font-semibold text-on-success-container tabular-nums" data-design-text-token="body-md">NPR ५,०००</span>
+          </div>
+        </div>
+
+        <!-- Prominent Final Outstanding Balance -->
+        <div id="receipt-due-box" class="bg-warning-container text-on-warning-container rounded-md p-gutter-md flex items-center justify-between">
+          <span class="font-title text-title-md" data-design-text-token="title-md">तिर्न बाँकी रकम</span>
+          <span id="receipt-due-amount" class="font-headline text-headline-lg tabular-nums" data-design-text-token="headline-lg">NPR १,४००</span>
+        </div>
+
+        <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between text-label-sm text-on-surface-variant">
+          <span data-design-text-token="label-sm">घरधनीको हस्ताक्षर: _________</span>
+          <span data-design-text-token="label-sm">घर हिसाब</span>
+        </footer>
+      </article>
+
+      <!-- Action Buttons -->
+      <section class="no-print flex flex-col gap-gutter-sm">
+        <button id="mark-paid-btn" type="button" data-component-id="button-success" data-component-type="button" data-component-variant="success" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-success text-on-success hover:opacity-95 transition-opacity duration-state-change shadow-sm">
+          <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">भुक्तानी पूरा भएको चिन्ह लगाउनुहोस्</span>
+        </button>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button id="save-bill-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-dim transition-colors duration-state-change">
+            <i data-lucide="bookmark-check" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">सुरक्षित गर्नुहोस्</span>
+          </button>
+
+          <button id="download-pdf-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-dim transition-colors duration-state-change">
+            <i data-lucide="download" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">PDF डाउनलोड</span>
+          </button>
+
+          <button id="share-bill-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-dim transition-colors duration-state-change">
+            <i data-lucide="share-2" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">सेयर गर्नुहोस्</span>
+          </button>
+        </div>
+
+        <p id="action-feedback" role="status" class="hidden text-center font-body text-body-sm bg-success-container text-on-success-container py-gutter-sm px-gutter-md rounded-md"></p>
+      </section>
+
+    </main>
+
+    <!-- Confirmation Dialog for Mark as Paid -->
+    <dialog id="mark-paid-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="mark-paid-title" class="w-full max-w-sm rounded-lg bg-surface-container border border-outline-variant p-gutter-lg shadow-lg backdrop:bg-on-surface/40">
+      <header class="mb-gutter-sm">
+        <h2 id="mark-paid-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">भुक्तानी पूरा भएको चिन्ह लगाउनुहोस्?</h2>
+      </header>
+      <div class="mb-gutter-lg">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">यसले बाँकी रकम NPR १,४०० लाई NPR ० मा झार्नेछ र बिललाई भुक्तानी भयो भनी सुरक्षित गर्नेछ।</p>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-paid-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">रद्द गर्नुहोस्</span>
+        </button>
+        <button id="confirm-paid-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg">
+          <span data-design-text-token="label-lg">भुक्तानी भयो</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      const dialog = document.getElementById('mark-paid-dialog');
+      const feedback = document.getElementById('action-feedback');
+      const statusBadge = document.getElementById('receipt-status-badge');
+      const statusText = document.getElementById('receipt-status-text');
+      const dueBox = document.getElementById('receipt-due-box');
+      const dueAmount = document.getElementById('receipt-due-amount');
+      const paidAmount = document.getElementById('receipt-paid-amount');
+      const markPaidBtn = document.getElementById('mark-paid-btn');
+
+      function showToast(msg) {
+        feedback.textContent = msg;
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 3000);
+      }
+
+      markPaidBtn.addEventListener('click', () => dialog.showModal());
+      document.getElementById('cancel-paid-btn').addEventListener('click', () => dialog.close());
+      document.getElementById('confirm-paid-btn').addEventListener('click', () => {
+        statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container';
+        statusText.textContent = 'भुक्तानी भयो';
+        paidAmount.textContent = 'NPR ६,४००';
+        dueAmount.textContent = 'NPR ०';
+        dueBox.className = 'bg-success-container text-on-success-container rounded-md p-gutter-md flex items-center justify-between';
+        markPaidBtn.disabled = true;
+        markPaidBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        dialog.close();
+        showToast('बिल भुक्तानी भयो भनी सुरक्षित गरियो।');
+      });
+
+      document.getElementById('save-bill-btn').addEventListener('click', () => showToast('बिल अफलाइनमा सुरक्षित गरियो।'));
+      document.getElementById('download-pdf-btn').addEventListener('click', () => showToast('A4 PDF फाइल तयार हुँदैछ...'));
+      document.getElementById('share-bill-btn').addEventListener('click', () => showToast('रसिद सेयर गर्न तयार छ।'));
+    })();
+  </script>
+
+
+</body></html>
